@@ -1,0 +1,35 @@
+[package]
+name = "android-collector"
+version = "0.0.1"
+edition = "2024"
+description = "Collect messages from a rooted Android device and send OTLP JSON to a configurable receiver"
+license = "MIT"
+publish = false
+
+[dependencies]
+libc = "0.2"
+http = "1"
+ring = "0.17"
+rustls = { version = "0.23", default-features = false, features = ["std", "ring", "tls12"] }
+webpki-roots = "1"
+toml_edit = { version = "0.25", default-features = false, features = ["parse", "display"] }
+base64 = "0.22"
+brotli-decompressor = "5"
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+inotify = { version = "0.11", default-features = false }
+indexmap = "2"
+rusqlite = { version = "0.37", features = ["bundled-sqlcipher-vendored-openssl"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+toml = { version = "0.9", default-features = false, features = ["parse", "serde", "display"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[dev-dependencies]
+sha2 = "0.10"
+rcgen = { version = "0.14", default-features = false, features = ["ring"] }

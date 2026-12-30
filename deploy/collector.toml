@@ -1,0 +1,68 @@
+# /data/adb/android-collector/collector.toml on the phone.
+collector = "https://collector.invalid/v1/logs"   # replace with your own OTLP logs receiver
+state_dir = "/data/adb/android-collector/state"
+device = "phone"
+root = "/"
+
+# Only for visits, which need a separate UI harness. See "Visits" in the README.
+[screen]
+# On a dedicated USB-powered phone, let Android time out when the panel is already off.
+# use_timeout_on_usb = true
+lock_file = "/data/adb/locks/screen.lock"
+harness = "/data/adb/android-collector/android-harness"
+
+[screen.policy]
+deny = ["com.topjohnwu.magisk"]
+wake = true
+dark = true
+# light = "/data/adb/android-collector/light"
+
+[telegram]
+enabled = false
+keep_self_destructing = false
+# [telegram.visit]
+# every_minutes = 12
+# quiet_hours = "01:00-07:00"
+
+[discord]
+enabled = false
+account = ""
+[discord.channels]
+
+# What to collect from Discord, and visits. See "Discord scope" and "Visits" in the README.
+# [discord.visit]
+# enabled = false                       # true also opens channels on the screen
+# every_minutes = 10
+# quiet_hours = "01:00-07:00"
+# skip = ["1100000000000000013"]
+# [[discord.visit.capture]]
+# server = "1100000000000000010"
+# [[discord.visit.keep_unread]]
+# server = "1100000000000000010"
+# channels = ["1100000000000000011"]
+
+[signal]
+enabled = false
+account = ""
+export_dir = "Download"
+# Read new messages from Signal's own database, see "Signal" in the README.
+db = false
+# days_back = 7
+keep_self_destructing = false
+# For automatic full exports, install android/signal-inbox first, set enabled = true
+# under [signal] and uncomment these lines. This replaces manual folder scans.
+# [signal.visit]
+# every_minutes = 1440
+# quiet_hours = "01:00-07:00"
+# With android-device-guard and its auto-confirm file, on a phone with a PIN:
+# confirm = "/data/adb/android-device-guard/guard confirm"
+
+# Copies files from Discord messages to an S3-compatible store. See "Files" in the README.
+# [files]
+# endpoint = "https://s3.example.org"
+# bucket = "chat"
+# prefix = "files/"
+# access_key_id = ""
+# secret_access_key = ""
+# max_mb = 500
+# metered = false

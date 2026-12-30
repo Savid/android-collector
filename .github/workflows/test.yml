@@ -1,0 +1,21 @@
+name: Test
+on:
+  push:
+    branches: [master]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install
+      - run: android/signal-unseal/build.sh
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
+      - run: android/controller/test-boot.sh
+      - run: rustup target add aarch64-linux-android
+      - run: android/controller/worker.sh aarch64-linux-android

@@ -1,0 +1,13 @@
+/target
+/android/*/build/
+*.apk
+*.idsig
+*.jks
+*.keystore
+/collector.toml
+/state/
+*.db
+*.db-*
+*.log
+.env
+.env.*

@@ -1,0 +1,8 @@
+# Project build environment.
+#
+# The ambient shell may set CFLAGS to strict ISO C (e.g. -std=c11), which drops
+# the GNU extensions bundled C dependencies rely on: OpenSSL's byte-swap macros
+# use inline `asm` and statement expressions, and SQLite's bundled build uses
+# similar extensions. GNU C11 keeps them and is the safe default for both.
+[env]
+CFLAGS = { value = "-std=gnu11 -D_GNU_SOURCE", force = true }
